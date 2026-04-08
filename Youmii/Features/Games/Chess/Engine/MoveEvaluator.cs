@@ -3,12 +3,11 @@ using Youmii.Features.Games.Chess.ViewModels;
 
 namespace Youmii.Features.Games.Chess.Engine;
 
-/// <summary>
-/// Evaluates chess positions for the AI engine.
-/// </summary>
+
+
 public sealed class MoveEvaluator
 {
-    // Piece values (centipawns)
+    
     private static readonly Dictionary<ChessPieceType, int> PieceValues = new()
     {
         { ChessPieceType.Pawn, 100 },
@@ -19,7 +18,6 @@ public sealed class MoveEvaluator
         { ChessPieceType.King, 20000 }
     };
 
-    // Piece-square tables for positional evaluation (from white's perspective)
     private static readonly int[,] PawnTable = {
         {  0,  0,  0,  0,  0,  0,  0,  0 },
         { 50, 50, 50, 50, 50, 50, 50, 50 },
@@ -86,12 +84,10 @@ public sealed class MoveEvaluator
         {  20, 30, 10,  0,  0, 10, 30, 20 }
     };
 
-    /// <summary>
-    /// Evaluates the current board position.
-    /// </summary>
-    /// <param name="squares">The board squares.</param>
-    /// <param name="isWhitePerspective">True to evaluate from white's perspective.</param>
-    /// <returns>Score in centipawns (positive = good for the perspective side).</returns>
+    
+
+    
+    
     public int EvaluatePosition(IReadOnlyList<ChessSquareViewModel> squares, bool isWhitePerspective)
     {
         int whiteScore = 0;
@@ -115,7 +111,6 @@ public sealed class MoveEvaluator
             }
         }
 
-        // Add mobility bonus (simplified)
         whiteScore += CountMobility(squares, true) * 2;
         blackScore += CountMobility(squares, false) * 2;
 
@@ -125,7 +120,7 @@ public sealed class MoveEvaluator
 
     private int GetPositionalValue(ChessPieceType type, int row, int col, bool isWhite)
     {
-        // Mirror row for black pieces
+        
         var tableRow = isWhite ? row : 7 - row;
 
         return type switch
@@ -148,7 +143,6 @@ public sealed class MoveEvaluator
         {
             if (square.Piece == null || square.Piece.IsWhite != isWhite) continue;
 
-            // Count approximate mobility (simplified)
             mobility += square.Piece.Type switch
             {
                 ChessPieceType.Knight => 4,

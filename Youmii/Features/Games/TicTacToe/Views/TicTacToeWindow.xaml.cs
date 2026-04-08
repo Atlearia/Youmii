@@ -4,9 +4,8 @@ using Youmii.Features.Games.TicTacToe.ViewModels;
 
 namespace Youmii.Features.Games.TicTacToe.Views;
 
-/// <summary>
-/// Code-behind for Tic Tac Toe window.
-/// </summary>
+
+
 public partial class TicTacToeWindow : Window
 {
     public TicTacToeWindow()

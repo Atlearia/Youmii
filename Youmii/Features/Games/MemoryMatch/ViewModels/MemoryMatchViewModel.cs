@@ -6,9 +6,8 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Games.MemoryMatch.ViewModels;
 
-/// <summary>
-/// ViewModel for Memory Match game.
-/// </summary>
+
+
 public sealed class MemoryMatchViewModel : ViewModelBase
 {
     private readonly Random _random = new();
@@ -138,8 +137,7 @@ public sealed class MemoryMatchViewModel : ViewModelBase
         for (int i = 0; i < CardSymbols.Pairs.Length; i++)
         {
             var (symbol, color) = CardSymbols.Pairs[i];
-            
-            // Add two cards for each pair
+
             cardList.Add(new MemoryCardViewModel
             {
                 Id = id++,
@@ -156,7 +154,6 @@ public sealed class MemoryMatchViewModel : ViewModelBase
             });
         }
 
-        // Shuffle
         var shuffled = cardList.OrderBy(_ => _random.Next()).ToList();
         
         foreach (var card in shuffled)
@@ -169,7 +166,6 @@ public sealed class MemoryMatchViewModel : ViewModelBase
     {
         if (card == null || card.IsFlipped || card.IsMatched || _isProcessing) return;
 
-        // Start timer on first move
         if (Moves == 0 && _firstFlipped == null)
         {
             _gameTimer.Start();
@@ -187,7 +183,6 @@ public sealed class MemoryMatchViewModel : ViewModelBase
             Moves++;
             _isProcessing = true;
 
-            // Check for match
             if (_firstFlipped.PairId == _secondFlipped.PairId)
             {
                 _firstFlipped.IsMatched = true;
@@ -246,9 +241,8 @@ public sealed class MemoryMatchViewModel : ViewModelBase
     }
 }
 
-/// <summary>
-/// ViewModel for individual memory cards.
-/// </summary>
+
+
 public sealed class MemoryCardViewModel : ViewModelBase
 {
     private bool _isFlipped;

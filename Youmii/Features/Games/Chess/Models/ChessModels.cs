@@ -1,8 +1,7 @@
 namespace Youmii.Features.Games.Chess.Models;
 
-/// <summary>
-/// Types of chess pieces.
-/// </summary>
+
+
 public enum ChessPieceType
 {
     Pawn,
@@ -13,18 +12,16 @@ public enum ChessPieceType
     King
 }
 
-/// <summary>
-/// Represents a chess piece.
-/// </summary>
+
+
 public sealed class ChessPiece
 {
     public ChessPieceType Type { get; init; }
     public bool IsWhite { get; init; }
 }
 
-/// <summary>
-/// Represents a move in the game for undo functionality.
-/// </summary>
+
+
 public sealed class ChessMove
 {
     public int FromRow { get; init; }
@@ -35,9 +32,8 @@ public sealed class ChessMove
     public ChessPiece? CapturedPiece { get; init; }
 }
 
-/// <summary>
-/// Helper class for chess piece Unicode symbols.
-/// </summary>
+
+
 public static class ChessPieceSymbols
 {
     public static string GetSymbol(ChessPieceType type, bool isWhite)

@@ -14,9 +14,8 @@ using Youmii.Features.Games.Views;
 
 namespace Youmii.Features.Games.Services;
 
-/// <summary>
-/// Coordinates game operations including displaying the game selection window and launching games.
-/// </summary>
+
+
 public sealed class GamesCoordinator
 {
     private readonly GameService _gameService;
@@ -26,16 +25,13 @@ public sealed class GamesCoordinator
         _gameService = new GameService();
     }
 
-    /// <summary>
-    /// Opens the games selection dialog and returns the selected game ID if any.
-    /// </summary>
-    /// <returns>The selected game ID, or null if cancelled.</returns>
+    
+
     public string? OpenGamesDialog()
     {
         var gamesVm = new GamesViewModel(_gameService);
         var gamesWindow = new GamesWindow();
-        
-        // Set owner to main window for proper modal behavior
+
         gamesWindow.Owner = Application.Current.MainWindow;
         
         gamesWindow.SetViewModel(gamesVm);
@@ -54,9 +50,8 @@ public sealed class GamesCoordinator
         return null;
     }
 
-    /// <summary>
-    /// Launches a specific game by ID.
-    /// </summary>
+    
+    
     public void LaunchGame(string gameId)
     {
         switch (gameId)
@@ -73,9 +68,9 @@ public sealed class GamesCoordinator
             case "snake":
                 LaunchSnake();
                 break;
-            // Add more games here as they're implemented
+            
             default:
-                // Game not yet implemented
+                
                 break;
         }
     }
@@ -113,9 +108,8 @@ public sealed class GamesCoordinator
     }
 }
 
-/// <summary>
-/// Default implementation of the game service with available games.
-/// </summary>
+
+
 public sealed class GameService : IGameService
 {
     private readonly List<GameInfo> _games;
@@ -142,7 +136,6 @@ public sealed class GameService : IGameService
         var game = GetGameById(gameId);
         if (game?.IsAvailable != true) return false;
 
-        // Games are launched synchronously via the coordinator
         await Task.CompletedTask;
         return true;
     }
@@ -156,13 +149,13 @@ public sealed class GameService : IGameService
     {
         return new List<GameInfo>
         {
-            // Available Games
+            
             new()
             {
                 Id = "chess",
                 Name = "Chess",
                 Description = "Classic strategy board game",
-                Icon = "\u265E", // Knight symbol
+                Icon = "\u265E", 
                 Category = "Board",
                 IsAvailable = true,
                 Difficulty = 4,
@@ -184,7 +177,7 @@ public sealed class GameService : IGameService
                 Id = "memory",
                 Name = "Memory Match",
                 Description = "Test your memory!",
-                Icon = "\u2665", // Heart
+                Icon = "\u2665", 
                 Category = "Puzzle",
                 IsAvailable = true,
                 Difficulty = 2,
@@ -202,13 +195,12 @@ public sealed class GameService : IGameService
                 AccentColor = "#FF8BC34A"
             },
 
-            // Coming Soon Games
             new()
             {
                 Id = "checkers",
                 Name = "Checkers",
                 Description = "Simple and fun board game",
-                Icon = "\u25CF", // Circle
+                Icon = "\u25CF", 
                 Category = "Board",
                 IsAvailable = false,
                 Difficulty = 2,
@@ -230,7 +222,7 @@ public sealed class GameService : IGameService
                 Id = "solitaire",
                 Name = "Solitaire",
                 Description = "Classic card game",
-                Icon = "\u2660", // Spade
+                Icon = "\u2660", 
                 Category = "Card",
                 IsAvailable = false,
                 Difficulty = 2,
@@ -241,7 +233,7 @@ public sealed class GameService : IGameService
                 Id = "breakout",
                 Name = "Breakout",
                 Description = "Brick breaking fun",
-                Icon = "\u25A0", // Square
+                Icon = "\u25A0", 
                 Category = "Arcade",
                 IsAvailable = false,
                 Difficulty = 3,

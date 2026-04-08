@@ -4,9 +4,8 @@ using Youmii.Core.Models;
 
 namespace Youmii.Infrastructure.Persistence;
 
-/// <summary>
-/// SQLite implementation of IMessageRepository.
-/// </summary>
+
+
 public sealed class SqliteMessageRepository : IMessageRepository
 {
     private readonly SqliteDatabaseInitializer _db;
@@ -71,7 +70,6 @@ public sealed class SqliteMessageRepository : IMessageRepository
             });
         }
 
-        // Return in chronological order (oldest first)
         messages.Reverse();
         return messages;
     }

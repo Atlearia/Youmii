@@ -11,10 +11,8 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 
 var app = builder.Build();
 
-// Health check endpoint
 app.MapGet("/", () => "Youmii Brain Server is running!");
 
-// Chat endpoint
 app.MapPost("/chat", (ChatRequest request) =>
 {
     var reply = GenerateReply(request);
@@ -26,15 +24,13 @@ app.Run();
 static string GenerateReply(ChatRequest request)
 {
     var message = request.Message.ToLowerInvariant();
-    
-    // Check if we know the user's name
+
     string? userName = null;
     if (request.Facts.TryGetValue("name", out var name))
     {
         userName = name;
     }
 
-    // Generate response based on message content
     if (message.Contains("hello") || message.Contains("hi"))
     {
         return userName != null
@@ -74,7 +70,6 @@ static string GenerateReply(ChatRequest request)
             : "You're welcome! Anytime!";
     }
 
-    // Check conversation history for context
     if (request.History.Count > 0)
     {
         var lastAssistant = request.History.LastOrDefault(h => h.Role == "assistant");
@@ -84,7 +79,6 @@ static string GenerateReply(ChatRequest request)
         }
     }
 
-    // Default responses
     var responses = new[]
     {
         "That's interesting! Tell me more.",
@@ -99,7 +93,6 @@ static string GenerateReply(ChatRequest request)
     return responses[random.Next(responses.Length)];
 }
 
-// Request/Response models
 public sealed class ChatRequest
 {
     public string Message { get; set; } = string.Empty;

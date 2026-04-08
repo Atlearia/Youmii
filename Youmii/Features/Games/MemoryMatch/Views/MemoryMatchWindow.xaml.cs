@@ -4,9 +4,8 @@ using Youmii.Features.Games.MemoryMatch.ViewModels;
 
 namespace Youmii.Features.Games.MemoryMatch.Views;
 
-/// <summary>
-/// Code-behind for Memory Match window.
-/// </summary>
+
+
 public partial class MemoryMatchWindow : Window
 {
     public MemoryMatchWindow()

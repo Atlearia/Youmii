@@ -3,12 +3,11 @@ using Youmii.Core.Models;
 
 namespace Youmii.Infrastructure.Brain;
 
-/// <summary>
-/// Stub brain client for offline testing. Returns mock responses.
-/// </summary>
+
+
 public sealed class StubBrainClient : IBrainClient
 {
-    /// <inheritdoc />
+    
     public string ClientName => "Stub (Offline)";
 
     private static readonly string[] GenericResponses =
@@ -28,7 +27,6 @@ public sealed class StubBrainClient : IBrainClient
     {
         string reply;
 
-        // Personalized response if we know the user's name
         if (request.Facts.TryGetValue(FactKeys.Name, out var name))
         {
             reply = GeneratePersonalizedResponse(name, request.Message);
@@ -60,7 +58,6 @@ public sealed class StubBrainClient : IBrainClient
             return $"Goodbye, {name}! Talk to you soon!";
         }
 
-        // Random personalized response
         var responses = new[]
         {
             $"That's really interesting, {name}!",

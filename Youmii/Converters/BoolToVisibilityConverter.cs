@@ -4,9 +4,8 @@ using System.Windows.Data;
 
 namespace Youmii.Converters;
 
-/// <summary>
-/// Converts bool to Visibility.
-/// </summary>
+
+
 public sealed class BoolToVisibilityConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -25,9 +24,8 @@ public sealed class BoolToVisibilityConverter : IValueConverter
     }
 }
 
-/// <summary>
-/// Converts bool to inverse bool.
-/// </summary>
+
+
 public sealed class InverseBoolConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

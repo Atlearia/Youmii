@@ -2,9 +2,8 @@ using Microsoft.Data.Sqlite;
 
 namespace Youmii.Infrastructure.Persistence;
 
-/// <summary>
-/// Manages SQLite database initialization and connection.
-/// </summary>
+
+
 public sealed class SqliteDatabaseInitializer : IDisposable
 {
     private readonly string _connectionString;
@@ -16,9 +15,8 @@ public sealed class SqliteDatabaseInitializer : IDisposable
         _connectionString = $"Data Source={dbPath}";
     }
 
-    /// <summary>
-    /// Initializes the database schema if it doesn't exist.
-    /// </summary>
+    
+    
     public async Task InitializeAsync()
     {
         ThrowIfDisposed();
@@ -27,6 +25,7 @@ public sealed class SqliteDatabaseInitializer : IDisposable
         await connection.OpenAsync();
 
         var command = connection.CreateCommand();
+        // prob need migrations soon if we add more tables but this works for now
         command.CommandText = """
             CREATE TABLE IF NOT EXISTS Messages (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,9 +46,8 @@ public sealed class SqliteDatabaseInitializer : IDisposable
         await command.ExecuteNonQueryAsync();
     }
 
-    /// <summary>
-    /// Creates a new connection to the database.
-    /// </summary>
+    
+    
     public SqliteConnection CreateConnection()
     {
         ThrowIfDisposed();

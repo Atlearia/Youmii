@@ -4,9 +4,8 @@ using Youmii.Features.Games.ViewModels;
 
 namespace Youmii.Features.Games.Views;
 
-/// <summary>
-/// Code-behind for the Games selection window.
-/// </summary>
+
+
 public partial class GamesWindow : Window
 {
     public GamesWindow()
@@ -14,9 +13,8 @@ public partial class GamesWindow : Window
         InitializeComponent();
     }
 
-    /// <summary>
-    /// Sets the ViewModel for the window.
-    /// </summary>
+    
+    
     public void SetViewModel(GamesViewModel viewModel)
     {
         DataContext = viewModel;

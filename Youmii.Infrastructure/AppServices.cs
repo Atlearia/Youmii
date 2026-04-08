@@ -7,10 +7,8 @@ using Microsoft.Extensions.Configuration;
 
 namespace Youmii.Infrastructure;
 
-/// <summary>
-/// Simple factory for creating application services.
-/// No DI container - just explicit construction.
-/// </summary>
+
+
 public sealed class AppServices : IDisposable
 {
     private readonly SqliteDatabaseInitializer _dbInitializer;
@@ -51,7 +49,6 @@ public sealed class AppServices : IDisposable
         var settings = new AppSettings();
         config.Bind(settings);
 
-        // Set default DB path if not specified
         if (string.IsNullOrEmpty(settings.DbPath))
         {
             var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -65,25 +62,21 @@ public sealed class AppServices : IDisposable
 
     private IBrainClient CreateBrainClient()
     {
-        // Simplified: Auto or Ollama both use SmartBrainClient (with fallback)
-        // Stub goes directly to StubBrainClient
+
         if (Settings.BrainClientType.Equals(BrainClientTypes.Stub, StringComparison.OrdinalIgnoreCase))
         {
             return new StubBrainClient();
         }
 
-        // Default: Auto-detect Ollama, fallback to Stub
         return new SmartBrainClient(Settings.OllamaUrl, Settings.OllamaModel);
     }
 
-    /// <summary>
-    /// Initialize the database. Call once at startup.
-    /// </summary>
+    
+    
     public Task InitializeAsync() => _dbInitializer.InitializeAsync();
 
-    /// <summary>
-    /// Creates a new ConversationService instance.
-    /// </summary>
+    
+    
     public ConversationService CreateConversationService()
     {
         var messageRepo = new SqliteMessageRepository(_dbInitializer);

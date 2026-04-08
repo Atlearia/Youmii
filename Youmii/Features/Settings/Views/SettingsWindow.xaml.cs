@@ -4,9 +4,8 @@ using Youmii.Features.Settings.ViewModels;
 
 namespace Youmii.Features.Settings.Views;
 
-/// <summary>
-/// Interaction logic for SettingsWindow.xaml
-/// </summary>
+
+
 public partial class SettingsWindow : Window
 {
     public SettingsWindow()
@@ -14,9 +13,8 @@ public partial class SettingsWindow : Window
         InitializeComponent();
     }
 
-    /// <summary>
-    /// Sets the ViewModel and subscribes to its close request event.
-    /// </summary>
+    
+    
     public void SetViewModel(SettingsViewModel viewModel)
     {
         DataContext = viewModel;

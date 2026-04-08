@@ -4,9 +4,8 @@ using Youmii.Core.Models;
 
 namespace Youmii.Infrastructure.Persistence;
 
-/// <summary>
-/// SQLite implementation of IFactRepository.
-/// </summary>
+
+
 public sealed class SqliteFactRepository : IFactRepository
 {
     private readonly SqliteDatabaseInitializer _db;

@@ -2,9 +2,8 @@ using System.Windows.Input;
 
 namespace Youmii.ViewModels;
 
-/// <summary>
-/// Simple relay command implementation.
-/// </summary>
+
+
 public sealed class RelayCommand : ICommand
 {
     private readonly Action<object?> _execute;
@@ -37,9 +36,8 @@ public sealed class RelayCommand : ICommand
     }
 }
 
-/// <summary>
-/// Generic relay command with typed parameter.
-/// </summary>
+
+
 public sealed class RelayCommand<T> : ICommand
 {
     private readonly Action<T?> _execute;
@@ -73,9 +71,8 @@ public sealed class RelayCommand<T> : ICommand
     }
 }
 
-/// <summary>
-/// Async relay command implementation.
-/// </summary>
+
+
 public sealed class AsyncRelayCommand : ICommand
 {
     private readonly Func<object?, Task> _execute;

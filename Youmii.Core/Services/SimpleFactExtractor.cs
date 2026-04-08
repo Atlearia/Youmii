@@ -4,20 +4,18 @@ using Youmii.Core.Models;
 
 namespace Youmii.Core.Services;
 
-/// <summary>
-/// Simple deterministic fact extractor using regex patterns.
-/// </summary>
+
+
 public sealed partial class SimpleFactExtractor : IFactExtractor
 {
-    // Pattern: "my name is X" or "I'm X" or "I am X" (where X is a name)
+    
+    // TODO: this regex is probably going to match wildly wrong things if the user writes a paragraph, revisit 
     [GeneratedRegex(@"(?:my name is|i'?m|i am)\s+([a-z]+)", RegexOptions.IgnoreCase)]
     private static partial Regex NamePattern();
 
-    // Pattern: "call me X"
     [GeneratedRegex(@"call me\s+([a-z]+)", RegexOptions.IgnoreCase)]
     private static partial Regex NicknamePattern();
 
-    // Pattern: "my favorite color is X" or "I like X color"
     [GeneratedRegex(@"(?:my )?favo(?:u)?rite colou?r is\s+([a-z]+)", RegexOptions.IgnoreCase)]
     private static partial Regex FavoriteColorPattern();
 
@@ -28,7 +26,6 @@ public sealed partial class SimpleFactExtractor : IFactExtractor
         if (string.IsNullOrWhiteSpace(userMessage))
             return facts;
 
-        // Extract name
         var nameMatch = NamePattern().Match(userMessage);
         if (nameMatch.Success)
         {
@@ -39,7 +36,6 @@ public sealed partial class SimpleFactExtractor : IFactExtractor
             }
         }
 
-        // Extract nickname
         var nicknameMatch = NicknamePattern().Match(userMessage);
         if (nicknameMatch.Success)
         {
@@ -50,7 +46,6 @@ public sealed partial class SimpleFactExtractor : IFactExtractor
             }
         }
 
-        // Extract favorite color
         var colorMatch = FavoriteColorPattern().Match(userMessage);
         if (colorMatch.Success)
         {

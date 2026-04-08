@@ -1,8 +1,7 @@
 namespace Youmii.Core.Models;
 
-/// <summary>
-/// Represents a message in the conversation history.
-/// </summary>
+
+
 public sealed class ChatMessage
 {
     public long Id { get; set; }
@@ -25,9 +24,8 @@ public sealed class ChatMessage
     };
 }
 
-/// <summary>
-/// Constants for message roles.
-/// </summary>
+
+
 public static class MessageRoles
 {
     public const string User = "user";

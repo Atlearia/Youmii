@@ -3,9 +3,8 @@ using System.Windows.Input;
 
 namespace Youmii.Behaviors;
 
-/// <summary>
-/// Attached behavior that enables dragging the parent window by clicking and dragging an element.
-/// </summary>
+
+
 public static class DragBehavior
 {
     public static readonly DependencyProperty EnableDragProperty =

@@ -6,14 +6,13 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Games.Snake.ViewModels;
 
-/// <summary>
-/// ViewModel for Snake game.
-/// </summary>
+
+
 public sealed class SnakeViewModel : ViewModelBase
 {
     private const int GridSize = 15;
     private const int InitialSnakeLength = 3;
-    private const int BaseSpeed = 150; // ms between moves
+    private const int BaseSpeed = 150; 
 
     private readonly Random _random = new();
     private readonly DispatcherTimer _gameTimer;
@@ -81,7 +80,6 @@ public sealed class SnakeViewModel : ViewModelBase
     public bool IsGameOver => GameState == SnakeGameState.GameOver;
     public bool ShowStartMessage => GameState == SnakeGameState.Ready;
 
-    // Visual representation for binding
     public Brush[,] Grid { get; private set; } = new Brush[GridSize, GridSize];
 
     public ICommand StartGameCommand { get; }
@@ -90,7 +88,6 @@ public sealed class SnakeViewModel : ViewModelBase
     public ICommand MoveLeftCommand { get; }
     public ICommand MoveRightCommand { get; }
 
-    // Event to notify view to redraw
     public event EventHandler? BoardChanged;
     public event EventHandler? RequestClose;
 
@@ -104,7 +101,6 @@ public sealed class SnakeViewModel : ViewModelBase
         _nextDirection = SnakeDirection.Right;
         Score = 0;
 
-        // Place snake in the center
         int startX = GridSize / 2;
         int startY = GridSize / 2;
 
@@ -138,7 +134,6 @@ public sealed class SnakeViewModel : ViewModelBase
             return;
         }
 
-        // Prevent 180-degree turns
         var opposites = new Dictionary<SnakeDirection, SnakeDirection>
         {
             { SnakeDirection.Up, SnakeDirection.Down },
@@ -171,7 +166,6 @@ public sealed class SnakeViewModel : ViewModelBase
             _ => head
         };
 
-        // Check wall collision
         if (newHead.X < 0 || newHead.X >= GridSize || 
             newHead.Y < 0 || newHead.Y >= GridSize)
         {
@@ -179,7 +173,6 @@ public sealed class SnakeViewModel : ViewModelBase
             return;
         }
 
-        // Check self collision
         if (_snake.Any(p => p == newHead))
         {
             EndGame();
@@ -188,13 +181,11 @@ public sealed class SnakeViewModel : ViewModelBase
 
         _snake.AddFirst(newHead);
 
-        // Check food collision
         if (newHead == _food)
         {
             Score += 10;
             SpawnFood();
-            
-            // Speed up slightly
+
             var newInterval = Math.Max(50, BaseSpeed - (Score / 50) * 10);
             _gameTimer.Interval = TimeSpan.FromMilliseconds(newInterval);
         }

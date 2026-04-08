@@ -8,20 +8,18 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Games.Chess.ViewModels;
 
-/// <summary>
-/// ViewModel for the Chess game.
-/// </summary>
+
+
 public sealed class ChessGameViewModel : ViewModelBase
 {
     private ChessSquareViewModel? _selectedSquare;
     private bool _isWhiteTurn = true;
     private string _gameStatus = string.Empty;
     private readonly List<ChessMove> _moveHistory = [];
-    
-    // AI Engine
+
     private readonly ChessEngine _engine = new();
     private bool _isPlayingAgainstAi = true;
-    private bool _isAiWhite = false; // AI plays black by default
+    private bool _isAiWhite = false; 
     private ChessDifficulty _difficulty = ChessDifficulty.Medium;
     private bool _isAiThinking;
     private readonly DispatcherTimer _aiMoveTimer;
@@ -39,7 +37,6 @@ public sealed class ChessGameViewModel : ViewModelBase
         SetDifficultyCommand = new RelayCommand<string>(SetDifficulty);
         ToggleAiCommand = new RelayCommand(ToggleAi);
 
-        // Timer for AI move delay (makes it feel more natural)
         _aiMoveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _aiMoveTimer.Tick += OnAiMoveTimerTick;
 
@@ -148,10 +145,9 @@ public sealed class ChessGameViewModel : ViewModelBase
         OnPropertyChanged(nameof(WhiteCapturedPieces));
         OnPropertyChanged(nameof(BlackCapturedPieces));
 
-        var lightBrush = new SolidColorBrush(Color.FromRgb(252, 228, 236)); // #FFFCE4EC
-        var darkBrush = new SolidColorBrush(Color.FromRgb(248, 187, 217));  // #FFF8BBD9
+        var lightBrush = new SolidColorBrush(Color.FromRgb(252, 228, 236)); 
+        var darkBrush = new SolidColorBrush(Color.FromRgb(248, 187, 217));  
 
-        // Create 64 squares
         for (int row = 0; row < 8; row++)
         {
             for (int col = 0; col < 8; col++)
@@ -168,13 +164,12 @@ public sealed class ChessGameViewModel : ViewModelBase
             }
         }
 
-        // Place pieces
         SetupInitialPieces();
     }
 
     private void SetupInitialPieces()
     {
-        // Black pieces (top, rows 0-1)
+        
         SetPiece(0, 0, ChessPieceType.Rook, false);
         SetPiece(0, 1, ChessPieceType.Knight, false);
         SetPiece(0, 2, ChessPieceType.Bishop, false);
@@ -189,7 +184,6 @@ public sealed class ChessGameViewModel : ViewModelBase
             SetPiece(1, col, ChessPieceType.Pawn, false);
         }
 
-        // White pieces (bottom, rows 6-7)
         for (int col = 0; col < 8; col++)
         {
             SetPiece(6, col, ChessPieceType.Pawn, true);
@@ -223,14 +217,11 @@ public sealed class ChessGameViewModel : ViewModelBase
     private void OnSquareClicked(ChessSquareViewModel? square)
     {
         if (square == null) return;
-        
-        // Don't allow moves while AI is thinking or game is over
+
         if (IsAiThinking || !string.IsNullOrEmpty(GameStatus)) return;
-        
-        // In AI mode, don't allow moving AI's pieces
+
         if (IsPlayingAgainstAi && IsWhiteTurn == _isAiWhite) return;
 
-        // If no piece selected, try to select one
         if (_selectedSquare == null)
         {
             if (square.Piece != null && square.Piece.IsWhite == IsWhiteTurn)
@@ -240,14 +231,12 @@ public sealed class ChessGameViewModel : ViewModelBase
             return;
         }
 
-        // If clicking on same square, deselect
         if (_selectedSquare == square)
         {
             DeselectAll();
             return;
         }
 
-        // If clicking on own piece, select that piece instead
         if (square.Piece != null && square.Piece.IsWhite == IsWhiteTurn)
         {
             DeselectAll();
@@ -255,12 +244,10 @@ public sealed class ChessGameViewModel : ViewModelBase
             return;
         }
 
-        // Try to make a move
         if (IsValidMove(_selectedSquare, square))
         {
             MakeMove(_selectedSquare, square);
-            
-            // Trigger AI move if playing against AI
+
             if (IsPlayingAgainstAi && string.IsNullOrEmpty(GameStatus))
             {
                 TriggerAiMove();
@@ -311,7 +298,6 @@ public sealed class ChessGameViewModel : ViewModelBase
         _selectedSquare = square;
         square.IsSelected = true;
 
-        // Show valid moves
         ShowValidMoves(square);
     }
 
@@ -372,7 +358,6 @@ public sealed class ChessGameViewModel : ViewModelBase
         int direction = from.Piece.IsWhite ? -1 : 1;
         int startRow = from.Piece.IsWhite ? 6 : 1;
 
-        // Forward move
         if (colDiff == 0 && to.Piece == null)
         {
             if (rowDiff == direction) return true;
@@ -383,7 +368,6 @@ public sealed class ChessGameViewModel : ViewModelBase
             }
         }
 
-        // Capture
         if (absColDiff == 1 && rowDiff == direction && to.Piece != null)
         {
             return true;
@@ -416,7 +400,6 @@ public sealed class ChessGameViewModel : ViewModelBase
     {
         if (from.Piece == null) return;
 
-        // Record move for undo
         _moveHistory.Add(new ChessMove
         {
             FromRow = from.Row,
@@ -427,23 +410,19 @@ public sealed class ChessGameViewModel : ViewModelBase
             CapturedPiece = to.Piece
         });
 
-        // Handle capture
         if (to.Piece != null)
         {
             AddCapturedPiece(to.Piece);
 
-            // Check for king capture (game over)
             if (to.Piece.Type == ChessPieceType.King)
             {
                 GameStatus = IsWhiteTurn ? "White Wins!" : "Black Wins!";
             }
         }
 
-        // Move piece
         to.Piece = from.Piece;
         from.Piece = null;
 
-        // Check for pawn promotion
         if (to.Piece.Type == ChessPieceType.Pawn)
         {
             if ((to.Piece.IsWhite && to.Row == 0) || (!to.Piece.IsWhite && to.Row == 7))
@@ -452,7 +431,6 @@ public sealed class ChessGameViewModel : ViewModelBase
             }
         }
 
-        // Switch turn
         IsWhiteTurn = !IsWhiteTurn;
         ((RelayCommand)UndoMoveCommand).RaiseCanExecuteChanged();
     }
@@ -488,7 +466,6 @@ public sealed class ChessGameViewModel : ViewModelBase
     {
         if (_moveHistory.Count == 0 || IsAiThinking) return;
 
-        // In AI mode, undo both player and AI move
         int movesToUndo = IsPlayingAgainstAi && _moveHistory.Count >= 2 ? 2 : 1;
 
         for (int i = 0; i < movesToUndo && _moveHistory.Count > 0; i++)
@@ -504,7 +481,6 @@ public sealed class ChessGameViewModel : ViewModelBase
                 fromSquare.Piece = lastMove.MovedPiece;
                 toSquare.Piece = lastMove.CapturedPiece;
 
-                // Remove from captured if there was a capture
                 if (lastMove.CapturedPiece != null)
                 {
                     RemoveLastCapturedPiece(lastMove.CapturedPiece.IsWhite);
@@ -535,8 +511,7 @@ public sealed class ChessGameViewModel : ViewModelBase
     private void ShowHint()
     {
         if (IsAiThinking) return;
-        
-        // Use the engine to suggest a move
+
         var bestMove = _engine.GetBestMove(Squares, IsWhiteTurn, ChessDifficulty.Medium);
         
         if (bestMove.HasValue)
@@ -563,9 +538,8 @@ public sealed class ChessGameViewModel : ViewModelBase
     #endregion
 }
 
-/// <summary>
-/// ViewModel for individual chess squares.
-/// </summary>
+
+
 public sealed class ChessSquareViewModel : ViewModelBase
 {
     private ChessPiece? _piece;

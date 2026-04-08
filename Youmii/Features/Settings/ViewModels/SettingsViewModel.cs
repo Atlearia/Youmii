@@ -6,10 +6,8 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Settings.ViewModels;
 
-/// <summary>
-/// ViewModel for the Settings window.
-/// Provides bindable properties and commands for settings management.
-/// </summary>
+
+
 public sealed class SettingsViewModel : ViewModelBase
 {
     private readonly ISettingsService _settingsService;
@@ -19,12 +17,10 @@ public sealed class SettingsViewModel : ViewModelBase
     public SettingsViewModel(ISettingsService settingsService)
     {
         _settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
-        
-        // Create a working copy for editing
+
         _editingSettings = new UserSettings();
         _editingSettings.CopyFrom(_settingsService.CurrentSettings);
 
-        // Initialize option collections
         PersonalityTypes = new ObservableCollection<PersonalityOption>
         {
             new("cheerful", "Cheerful", "Always happy and positive!"),
@@ -64,7 +60,6 @@ public sealed class SettingsViewModel : ViewModelBase
             new("#FFF44336", "Red", "Red")
         };
 
-        // AI Options
         BrainClientTypes = new ObservableCollection<BrainClientOption>
         {
             new(Core.Models.BrainClientTypes.Auto, "Auto-detect", "Automatically uses Ollama if available, falls back to offline mode"),
@@ -124,8 +119,7 @@ public sealed class SettingsViewModel : ViewModelBase
             {
                 _editingSettings.IdleMinIntervalSeconds = value;
                 OnPropertyChanged();
-                
-                // Ensure max is always >= min
+
                 if (_editingSettings.IdleMaxIntervalSeconds < value)
                 {
                     IdleMaxIntervalSeconds = value;
@@ -145,8 +139,7 @@ public sealed class SettingsViewModel : ViewModelBase
             {
                 _editingSettings.IdleMaxIntervalSeconds = value;
                 OnPropertyChanged();
-                
-                // Ensure min is always <= max
+
                 if (_editingSettings.IdleMinIntervalSeconds > value)
                 {
                     IdleMinIntervalSeconds = value;
@@ -519,9 +512,8 @@ public sealed class SettingsViewModel : ViewModelBase
 
     #region Events
 
-    /// <summary>
-    /// Event raised when the window should be closed.
-    /// </summary>
+    
+    
     public event EventHandler<bool>? RequestClose;
 
     #endregion
@@ -535,10 +527,9 @@ public sealed class SettingsViewModel : ViewModelBase
 
     private void Save()
     {
-        // Apply all changes to the service
-        var settings = _settingsService.CurrentSettings;
         
-        // Existing settings
+        var settings = _settingsService.CurrentSettings;
+
         settings.CharacterName = _editingSettings.CharacterName;
         settings.IdleMinIntervalSeconds = _editingSettings.IdleMinIntervalSeconds;
         settings.IdleMaxIntervalSeconds = _editingSettings.IdleMaxIntervalSeconds;
@@ -549,24 +540,20 @@ public sealed class SettingsViewModel : ViewModelBase
         settings.SoundEffectsEnabled = _editingSettings.SoundEffectsEnabled;
         settings.StartWithWindows = _editingSettings.StartWithWindows;
         settings.CharacterScale = _editingSettings.CharacterScale;
-        
-        // Personality settings
+
         settings.PersonalityType = _editingSettings.PersonalityType;
         settings.SpeechStyle = _editingSettings.SpeechStyle;
         settings.ChattinessLevel = _editingSettings.ChattinessLevel;
-        
-        // Theme settings
+
         settings.AccentColor = _editingSettings.AccentColor;
         settings.BubbleStyle = _editingSettings.BubbleStyle;
         settings.DarkModeEnabled = _editingSettings.DarkModeEnabled;
-        
-        // Effects settings
+
         settings.BounceAnimationEnabled = _editingSettings.BounceAnimationEnabled;
         settings.SparkleEffectsEnabled = _editingSettings.SparkleEffectsEnabled;
         settings.TypingAnimationEnabled = _editingSettings.TypingAnimationEnabled;
         settings.AnimationSpeed = _editingSettings.AnimationSpeed;
 
-        // AI settings
         settings.BrainClientType = _editingSettings.BrainClientType;
         settings.OllamaUrl = _editingSettings.OllamaUrl;
         settings.OllamaModel = _editingSettings.OllamaModel;
@@ -579,15 +566,14 @@ public sealed class SettingsViewModel : ViewModelBase
 
     private void Cancel()
     {
-        // Discard changes by closing without saving
+        
         RequestClose?.Invoke(this, false);
     }
 
     private void ResetToDefaults()
     {
         var defaults = new UserSettings();
-        
-        // Existing settings
+
         CharacterName = defaults.CharacterName;
         IdleMinIntervalSeconds = defaults.IdleMinIntervalSeconds;
         IdleMaxIntervalSeconds = defaults.IdleMaxIntervalSeconds;
@@ -598,8 +584,7 @@ public sealed class SettingsViewModel : ViewModelBase
         SoundEffectsEnabled = defaults.SoundEffectsEnabled;
         StartWithWindows = defaults.StartWithWindows;
         CharacterScale = defaults.CharacterScale;
-        
-        // Personality settings
+
         PersonalityType = defaults.PersonalityType;
         SpeechStyle = defaults.SpeechStyle;
         ChattinessLevel = defaults.ChattinessLevel;
@@ -611,7 +596,6 @@ public sealed class SettingsViewModel : ViewModelBase
         TypingAnimationEnabled = defaults.TypingAnimationEnabled;
         AnimationSpeed = defaults.AnimationSpeed;
 
-        // AI settings
         BrainClientType = defaults.BrainClientType;
         OllamaUrl = defaults.OllamaUrl;
         OllamaModel = defaults.OllamaModel;
@@ -622,34 +606,28 @@ public sealed class SettingsViewModel : ViewModelBase
 
 #region Option Models
 
-/// <summary>
-/// Represents a personality type option.
-/// </summary>
+
+
 public sealed record PersonalityOption(string Value, string DisplayName, string Description);
 
-/// <summary>
-/// Represents a speech style option.
-/// </summary>
+
+
 public sealed record SpeechStyleOption(string Value, string DisplayName, string Description);
 
-/// <summary>
-/// Represents a bubble style option.
-/// </summary>
+
+
 public sealed record BubbleStyleOption(string Value, string DisplayName, string Description);
 
-/// <summary>
-/// Represents an accent color option.
-/// </summary>
+
+
 public sealed record AccentColorOption(string HexColor, string Name, string Emoji);
 
-/// <summary>
-/// Represents a brain client type option.
-/// </summary>
+
+
 public sealed record BrainClientOption(string Value, string DisplayName, string Description);
 
-/// <summary>
-/// Represents an Ollama model option.
-/// </summary>
+
+
 public sealed record OllamaModelOption(string Value, string DisplayName, string Description);
 
 #endregion

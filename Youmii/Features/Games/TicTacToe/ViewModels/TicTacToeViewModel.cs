@@ -7,9 +7,8 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Games.TicTacToe.ViewModels;
 
-/// <summary>
-/// ViewModel for Tic Tac Toe game.
-/// </summary>
+
+
 public sealed class TicTacToeViewModel : ViewModelBase
 {
     private readonly Random _random = new();
@@ -134,7 +133,7 @@ public sealed class TicTacToeViewModel : ViewModelBase
     private void OnCellClicked(TicTacToeCellViewModel? cell)
     {
         if (cell == null || cell.Player != TicTacToePlayer.None || IsGameOver) return;
-        if (IsVsAi && CurrentPlayer == TicTacToePlayer.O) return; // AI's turn
+        if (IsVsAi && CurrentPlayer == TicTacToePlayer.O) return; 
 
         MakeMove(cell);
 
@@ -192,7 +191,6 @@ public sealed class TicTacToeViewModel : ViewModelBase
         var emptyCells = Cells.Where(c => c.Player == TicTacToePlayer.None).ToList();
         if (emptyCells.Count == 0) return null;
 
-        // Try to win
         foreach (var cell in emptyCells)
         {
             cell.Player = TicTacToePlayer.O;
@@ -204,7 +202,6 @@ public sealed class TicTacToeViewModel : ViewModelBase
             cell.Player = TicTacToePlayer.None;
         }
 
-        // Block opponent
         foreach (var cell in emptyCells)
         {
             cell.Player = TicTacToePlayer.X;
@@ -216,25 +213,22 @@ public sealed class TicTacToeViewModel : ViewModelBase
             cell.Player = TicTacToePlayer.None;
         }
 
-        // Take center
         var center = GetCell(1, 1);
         if (center?.Player == TicTacToePlayer.None)
             return center;
 
-        // Take corners
         var corners = new[] { GetCell(0, 0), GetCell(0, 2), GetCell(2, 0), GetCell(2, 2) }
             .Where(c => c?.Player == TicTacToePlayer.None)
             .ToList();
         if (corners.Count > 0)
             return corners[_random.Next(corners.Count)];
 
-        // Random empty cell
         return emptyCells[_random.Next(emptyCells.Count)];
     }
 
     private bool CheckWin(TicTacToePlayer player)
     {
-        // Rows
+        
         for (int row = 0; row < 3; row++)
         {
             if (GetCell(row, 0)?.Player == player &&
@@ -246,7 +240,6 @@ public sealed class TicTacToeViewModel : ViewModelBase
             }
         }
 
-        // Columns
         for (int col = 0; col < 3; col++)
         {
             if (GetCell(0, col)?.Player == player &&
@@ -258,7 +251,6 @@ public sealed class TicTacToeViewModel : ViewModelBase
             }
         }
 
-        // Diagonals
         if (GetCell(0, 0)?.Player == player &&
             GetCell(1, 1)?.Player == player &&
             GetCell(2, 2)?.Player == player)
@@ -312,9 +304,8 @@ public sealed class TicTacToeViewModel : ViewModelBase
     }
 }
 
-/// <summary>
-/// ViewModel for individual cells.
-/// </summary>
+
+
 public sealed class TicTacToeCellViewModel : ViewModelBase
 {
     private TicTacToePlayer _player = TicTacToePlayer.None;
@@ -351,8 +342,8 @@ public sealed class TicTacToeCellViewModel : ViewModelBase
 
     public Brush SymbolColor => Player switch
     {
-        TicTacToePlayer.X => new SolidColorBrush(Color.FromRgb(233, 30, 99)),  // Pink
-        TicTacToePlayer.O => new SolidColorBrush(Color.FromRgb(33, 150, 243)), // Blue
+        TicTacToePlayer.X => new SolidColorBrush(Color.FromRgb(233, 30, 99)),  
+        TicTacToePlayer.O => new SolidColorBrush(Color.FromRgb(33, 150, 243)), 
         _ => Brushes.Transparent
     };
 }

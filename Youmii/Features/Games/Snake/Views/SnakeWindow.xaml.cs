@@ -7,9 +7,8 @@ using Youmii.Features.Games.Snake.ViewModels;
 
 namespace Youmii.Features.Games.Snake.Views;
 
-/// <summary>
-/// Code-behind for Snake game window.
-/// </summary>
+
+
 public partial class SnakeWindow : Window
 {
     private SnakeViewModel? _viewModel;
@@ -32,8 +31,7 @@ public partial class SnakeWindow : Window
         DataContext = viewModel;
         viewModel.RequestClose += (_, _) => Close();
         viewModel.BoardChanged += OnBoardChanged;
-        
-        // Initial draw
+
         DrawBoard();
     }
 
@@ -48,7 +46,6 @@ public partial class SnakeWindow : Window
 
         GameCanvas.Children.Clear();
 
-        // Draw grid lines (subtle)
         for (int i = 0; i <= 15; i++)
         {
             var vLine = new Line
@@ -74,13 +71,12 @@ public partial class SnakeWindow : Window
             GameCanvas.Children.Add(hLine);
         }
 
-        // Draw food
         var food = _viewModel.GetFoodPosition();
         var foodRect = new Ellipse
         {
             Width = CellSize - 4,
             Height = CellSize - 4,
-            Fill = new SolidColorBrush(Color.FromRgb(244, 67, 54)), // Red
+            Fill = new SolidColorBrush(Color.FromRgb(244, 67, 54)), 
             Effect = new System.Windows.Media.Effects.DropShadowEffect
             {
                 Color = Colors.Red,
@@ -93,7 +89,6 @@ public partial class SnakeWindow : Window
         Canvas.SetTop(foodRect, food.Y * CellSize + 2);
         GameCanvas.Children.Add(foodRect);
 
-        // Draw snake
         var snakePositions = _viewModel.GetSnakePositions().ToList();
         for (int i = 0; i < snakePositions.Count; i++)
         {
@@ -105,8 +100,8 @@ public partial class SnakeWindow : Window
                 Width = CellSize - 2,
                 Height = CellSize - 2,
                 Fill = isHead 
-                    ? new SolidColorBrush(Color.FromRgb(129, 199, 132)) // Light green for head
-                    : new SolidColorBrush(Color.FromRgb(76, 175, 80)),  // Green for body
+                    ? new SolidColorBrush(Color.FromRgb(129, 199, 132)) 
+                    : new SolidColorBrush(Color.FromRgb(76, 175, 80)),  
                 RadiusX = isHead ? 4 : 2,
                 RadiusY = isHead ? 4 : 2
             };

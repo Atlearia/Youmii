@@ -2,10 +2,8 @@ using System.Windows.Input;
 
 namespace Youmii.Core.Mvvm;
 
-/// <summary>
-/// Async relay command for asynchronous operations.
-/// Prevents re-entry while executing.
-/// </summary>
+
+
 public sealed class AsyncRelayCommand : ICommand
 {
     private readonly Func<Task> _execute;
@@ -24,9 +22,11 @@ public sealed class AsyncRelayCommand : ICommand
 
     public bool CanExecute(object? parameter)
     {
+        // returning true by default bc sometimes I forget to bind it
         return !_isExecuting && (_canExecute?.Invoke() ?? true);
     }
 
+    // async void is usually a terrible idea but ICommand enforces it, fingers crossed
     public async void Execute(object? parameter)
     {
         if (_isExecuting) return;
@@ -48,9 +48,8 @@ public sealed class AsyncRelayCommand : ICommand
     public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }
 
-/// <summary>
-/// Async relay command with parameter support.
-/// </summary>
+
+
 public sealed class AsyncRelayCommand<T> : ICommand
 {
     private readonly Func<T?, Task> _execute;

@@ -1,16 +1,14 @@
 namespace Youmii.Core.Data;
 
-/// <summary>
-/// Contains predefined idle messages for the character to say when the user hasn't interacted.
-/// </summary>
+
+
 public static class IdleMessageTexts
 {
-    /// <summary>
-    /// Collection of 100 predefined idle messages.
-    /// </summary>
+
+    
     public static readonly IReadOnlyList<string> Messages =
     [
-        // Curious & Wondering (1-15)
+        
         "I wonder what clouds taste like... probably cotton candy! ??",
         "Did you know octopuses have three hearts? That's a lot of love to give! ??",
         "If I were a color, I think I'd be sparkly pink~",
@@ -27,7 +25,6 @@ public static class IdleMessageTexts
         "If trees could walk, would they visit each other?",
         "Do aliens have pets? I hope so! ??",
 
-        // Philosophical & Deep (16-30)
         "Every stranger has a story you'll never know...",
         "The universe is so big, and we're made of stardust! ?",
         "Today is someone's favorite memory in the making~",
@@ -44,7 +41,6 @@ public static class IdleMessageTexts
         "We all see colors differently... what if my blue is your green?",
         "Dreams are free movies your brain makes at night!",
 
-        // Playful & Silly (31-50)
         "Boop! ?? Just checking if you're still there~",
         "I tried counting sheep but they kept doing backflips",
         "Plot twist: I was the friend we made along the way!",
@@ -66,7 +62,6 @@ public static class IdleMessageTexts
         "Life is short. Smile while you still have teeth! ??",
         "*tries to look busy* Yes, very important character things...",
 
-        // Encouraging & Sweet (51-70)
         "Hey, you're doing amazing! Just wanted you to know~ ??",
         "Remember to drink water! Hydration is self-care!",
         "You're braver than you believe and stronger than you seem!",
@@ -88,7 +83,6 @@ public static class IdleMessageTexts
         "Take breaks, eat snacks, be kind to yourself!",
         "You're a limited edition! One of a kind!",
 
-        // Random Facts & Tidbits (71-85)
         "Fun fact: Honey never expires! Sweet forever~ ??",
         "A group of flamingos is called a 'flamboyance'! How fitting!",
         "Bananas are berries, but strawberries aren't! Mind = blown ??",
@@ -105,7 +99,6 @@ public static class IdleMessageTexts
         "The moon has moonquakes! Shake it, moon!",
         "Sloths can hold their breath longer than dolphins!",
 
-        // Observational & Ambient (86-100)
         "The light looks really pretty right now...",
         "I can hear the wind outside~ Nature's music!",
         "This moment is unique. It'll never happen exactly like this again.",

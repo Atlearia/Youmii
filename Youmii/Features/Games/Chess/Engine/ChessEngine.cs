@@ -3,9 +3,8 @@ using Youmii.Features.Games.Chess.ViewModels;
 
 namespace Youmii.Features.Games.Chess.Engine;
 
-/// <summary>
-/// Difficulty levels for the chess AI.
-/// </summary>
+
+
 public enum ChessDifficulty
 {
     Easy = 1,
@@ -13,21 +12,17 @@ public enum ChessDifficulty
     Hard = 3
 }
 
-/// <summary>
-/// Chess AI engine that calculates moves based on difficulty level.
-/// </summary>
+
+
 public sealed class ChessEngine
 {
     private readonly Random _random = new();
     private readonly MoveEvaluator _evaluator = new();
 
-    /// <summary>
-    /// Gets the best move for the AI based on the current board state and difficulty.
-    /// </summary>
-    /// <param name="squares">The current board squares.</param>
-    /// <param name="isWhite">Whether the AI is playing as white.</param>
-    /// <param name="difficulty">The difficulty level.</param>
-    /// <returns>The best move as (fromSquare, toSquare), or null if no moves available.</returns>
+    
+
+    
+
     public (ChessSquareViewModel from, ChessSquareViewModel to)? GetBestMove(
         IReadOnlyList<ChessSquareViewModel> squares,
         bool isWhite,
@@ -45,33 +40,30 @@ public sealed class ChessEngine
         };
     }
 
-    /// <summary>
-    /// Easy: Makes random moves with slight preference for captures.
-    /// </summary>
+    
+    
     private (ChessSquareViewModel from, ChessSquareViewModel to) GetEasyMove(
         List<(ChessSquareViewModel from, ChessSquareViewModel to)> moves,
         IReadOnlyList<ChessSquareViewModel> squares)
     {
-        // 30% chance to make a capture if available
+        
         var captures = moves.Where(m => m.to.Piece != null).ToList();
         if (captures.Count > 0 && _random.NextDouble() < 0.3)
         {
             return captures[_random.Next(captures.Count)];
         }
 
-        // Otherwise random move
         return moves[_random.Next(moves.Count)];
     }
 
-    /// <summary>
-    /// Medium: Uses basic evaluation with 2-ply depth, occasional mistakes.
-    /// </summary>
+    
+    
     private (ChessSquareViewModel from, ChessSquareViewModel to) GetMediumMove(
         List<(ChessSquareViewModel from, ChessSquareViewModel to)> moves,
         IReadOnlyList<ChessSquareViewModel> squares,
         bool isWhite)
     {
-        // 15% chance to make a suboptimal move
+        
         if (_random.NextDouble() < 0.15)
         {
             return GetEasyMove(moves, squares);
@@ -80,9 +72,8 @@ public sealed class ChessEngine
         return GetBestMoveByEvaluation(moves, squares, isWhite, depth: 2);
     }
 
-    /// <summary>
-    /// Hard: Uses deeper search with full evaluation.
-    /// </summary>
+    
+    
     private (ChessSquareViewModel from, ChessSquareViewModel to) GetHardMove(
         List<(ChessSquareViewModel from, ChessSquareViewModel to)> moves,
         IReadOnlyList<ChessSquareViewModel> squares,
@@ -102,19 +93,16 @@ public sealed class ChessEngine
 
         foreach (var move in moves)
         {
-            // Simulate the move
+            
             var capturedPiece = move.to.Piece;
             var movedPiece = move.from.Piece;
             move.to.Piece = movedPiece;
             move.from.Piece = null;
 
-            // Evaluate position
             var score = -Minimax(squares, depth - 1, !isWhite, int.MinValue, int.MaxValue);
 
-            // Add randomness to avoid predictable play
             score += _random.Next(-10, 10);
 
-            // Undo move
             move.from.Piece = movedPiece;
             move.to.Piece = capturedPiece;
 
@@ -138,7 +126,7 @@ public sealed class ChessEngine
         var moves = GetAllValidMoves(squares, isMaximizing);
         if (moves.Count == 0)
         {
-            // No moves - either checkmate or stalemate
+            
             return isMaximizing ? -10000 : 10000;
         }
 
@@ -238,7 +226,6 @@ public sealed class ChessEngine
         int direction = from.Piece.IsWhite ? -1 : 1;
         int startRow = from.Piece.IsWhite ? 6 : 1;
 
-        // Forward move
         if (colDiff == 0 && to.Piece == null)
         {
             if (rowDiff == direction) return true;
@@ -249,7 +236,6 @@ public sealed class ChessEngine
             }
         }
 
-        // Capture
         if (absColDiff == 1 && rowDiff == direction && to.Piece != null)
         {
             return true;

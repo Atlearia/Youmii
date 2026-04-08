@@ -6,9 +6,8 @@ using Youmii.ViewModels;
 
 namespace Youmii.Features.Games.ViewModels;
 
-/// <summary>
-/// ViewModel for the Games selection window.
-/// </summary>
+
+
 public sealed class GamesViewModel : ViewModelBase
 {
     private readonly IGameService _gameService;
@@ -28,19 +27,16 @@ public sealed class GamesViewModel : ViewModelBase
 
     #region Properties
 
-    /// <summary>
-    /// Gets all available games.
-    /// </summary>
+    
+    
     public ObservableCollection<GameInfo> AllGames { get; }
 
-    /// <summary>
-    /// Gets the filtered games based on selected category.
-    /// </summary>
+    
+    
     public ObservableCollection<GameInfo> FilteredGames { get; }
 
-    /// <summary>
-    /// Gets the currently selected category.
-    /// </summary>
+    
+    
     public string SelectedCategory
     {
         get => _selectedCategory;
@@ -54,9 +50,8 @@ public sealed class GamesViewModel : ViewModelBase
         }
     }
 
-    /// <summary>
-    /// Gets whether "All" category is selected.
-    /// </summary>
+    
+    
     public bool IsAllSelected
     {
         get => _isAllSelected;
@@ -74,14 +69,12 @@ public sealed class GamesViewModel : ViewModelBase
 
     #region Events
 
-    /// <summary>
-    /// Event raised when the window should close.
-    /// </summary>
+    
+    
     public event EventHandler? RequestClose;
 
-    /// <summary>
-    /// Event raised when a game is launched.
-    /// </summary>
+    
+    
     public event EventHandler<string>? GameLaunched;
 
     #endregion

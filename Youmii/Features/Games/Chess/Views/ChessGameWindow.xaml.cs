@@ -4,9 +4,8 @@ using Youmii.Features.Games.Chess.ViewModels;
 
 namespace Youmii.Features.Games.Chess.Views;
 
-/// <summary>
-/// Code-behind for the Chess game window.
-/// </summary>
+
+
 public partial class ChessGameWindow : Window
 {
     public ChessGameWindow()
@@ -14,9 +13,8 @@ public partial class ChessGameWindow : Window
         InitializeComponent();
     }
 
-    /// <summary>
-    /// Sets the ViewModel for the window.
-    /// </summary>
+    
+    
     public void SetViewModel(ChessGameViewModel viewModel)
     {
         DataContext = viewModel;

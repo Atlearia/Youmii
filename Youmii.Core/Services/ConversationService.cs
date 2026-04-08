@@ -3,9 +3,8 @@ using Youmii.Core.Models;
 
 namespace Youmii.Core.Services;
 
-/// <summary>
-/// Orchestrates the conversation flow: saving messages, extracting facts, calling brain.
-/// </summary>
+
+
 public sealed class ConversationService : IConversationService
 {
     private readonly IMessageRepository _messageRepository;
@@ -25,32 +24,28 @@ public sealed class ConversationService : IConversationService
         _maxHistoryMessages = maxHistoryMessages;
     }
 
-    /// <inheritdoc />
     public async Task<ConversationPrepareResult> PrepareRequestAsync(string userInput)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userInput);
 
-        // Save user message
         var userMessage = ChatMessage.User(userInput);
         var saved = await _messageRepository.AddMessageAsync(userMessage);
 
-        // Extract and save facts
         var extractedFacts = _factExtractor.ExtractFacts(userInput);
+        // dont really like writing to db in a loop but facts are usually small so fine for now
         foreach (var (key, value) in extractedFacts)
         {
             await _factRepository.UpsertFactAsync(key, value);
         }
 
-        // Load history (excluding current message, it's included separately)
         var history = await _messageRepository.GetRecentMessagesAsync(_maxHistoryMessages);
 
-        // Load all facts
         var allFacts = await _factRepository.GetAllFactsAsync();
 
-        // Build request
         var request = new BrainRequest
         {
             Message = userInput,
+            // filtering out the current message here so we dont send it twice, kinda annoying but it works
             History = history
                 .Where(m => m.Id != saved.Id)
                 .Select(BrainHistoryItem.FromChatMessage)
@@ -65,7 +60,6 @@ public sealed class ConversationService : IConversationService
         };
     }
 
-    /// <inheritdoc />
     public async Task SaveResponseAsync(string reply)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(reply);
@@ -73,13 +67,11 @@ public sealed class ConversationService : IConversationService
         await _messageRepository.AddMessageAsync(assistantMessage);
     }
 
-    /// <inheritdoc />
     public Task<IReadOnlyList<ChatMessage>> GetHistoryAsync(int? limit = null)
     {
         return _messageRepository.GetRecentMessagesAsync(limit ?? _maxHistoryMessages);
     }
 
-    /// <inheritdoc />
     public Task ClearHistoryAsync()
     {
         return _messageRepository.ClearAsync();

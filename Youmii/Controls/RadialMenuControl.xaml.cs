@@ -5,9 +5,8 @@ using Youmii.ViewModels;
 
 namespace Youmii.Controls;
 
-/// <summary>
-/// Interaction logic for RadialMenuControl.xaml
-/// </summary>
+
+
 public partial class RadialMenuControl : UserControl
 {
     private Storyboard? _fadeInStoryboard;
@@ -24,7 +23,6 @@ public partial class RadialMenuControl : UserControl
         _fadeInStoryboard = (Storyboard)FindResource("FadeInStoryboard");
         _fadeOutStoryboard = (Storyboard)FindResource("FadeOutStoryboard");
 
-        // Subscribe to ViewModel changes
         if (DataContext is RadialMenuViewModel vm)
         {
             vm.PropertyChanged += OnViewModelPropertyChanged;
@@ -68,9 +66,8 @@ public partial class RadialMenuControl : UserControl
 
     private void UpdatePosition(RadialMenuViewModel vm)
     {
-        // Position is set via Canvas.Left/Top in the parent, 
-        // but we also update render transform for centering
-        // The control itself centers at the position
+
+        
     }
 
     private void UpdateVisibility(bool isVisible)

@@ -7,10 +7,8 @@ using Youmii.Core.Models;
 
 namespace Youmii.Infrastructure.Brain;
 
-/// <summary>
-/// Brain client that uses Ollama for local LLM inference.
-/// Ollama must be running locally (default: http://localhost:11434).
-/// </summary>
+
+
 public sealed class OllamaBrainClient : IBrainClient, IDisposable
 {
     private readonly HttpClient _httpClient;
@@ -18,24 +16,23 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
     private readonly string _model;
     private readonly string _systemPrompt;
 
-    /// <inheritdoc />
     public string ClientName => $"Ollama ({_model})";
 
+    // w/ 11434 being the default ollama port, hoping nobody changes it bc we dont handle discovery yet
     public OllamaBrainClient(string baseUrl = "http://localhost:11434", string model = "llama3.2")
     {
         _baseUrl = baseUrl.TrimEnd('/');
         _model = model;
         _httpClient = new HttpClient
         {
-            Timeout = TimeSpan.FromMinutes(5) // LLMs can be slow
+            Timeout = TimeSpan.FromMinutes(5) 
         };
 
         _systemPrompt = BuildSystemPrompt();
     }
 
-    /// <summary>
-    /// Checks if Ollama is running and accessible.
-    /// </summary>
+    
+    
     public async Task<bool> IsAvailableAsync()
     {
         try
@@ -45,13 +42,13 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
         }
         catch
         {
+            // TODO: what if the user has a proxy? this'll throw randomly and we silent fail
             return false;
         }
     }
 
-    /// <summary>
-    /// Gets list of available models from Ollama.
-    /// </summary>
+    
+    
     public async Task<List<string>> GetAvailableModelsAsync()
     {
         try
@@ -73,6 +70,7 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
     {
         try
         {
+            // sending straight to chat api instead of generate, seems to fail less on older ollama versions
             var messages = BuildMessages(request);
 
             var ollamaRequest = new OllamaChatRequest
@@ -112,6 +110,7 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
         }
         catch (HttpRequestException)
         {
+            // assuming ollama jsut isnt running, but could be a timeout too
             return new BrainResponse
             {
                 Reply = "Cannot connect to Ollama. Please make sure Ollama is running (ollama serve) and try again."
@@ -137,7 +136,6 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
     {
         var messages = new List<OllamaMessage>();
 
-        // System prompt with user facts
         var systemPrompt = _systemPrompt;
         if (request.Facts.Count > 0)
         {
@@ -147,8 +145,7 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
 
         messages.Add(new OllamaMessage { Role = "system", Content = systemPrompt });
 
-        // Add conversation history
-        foreach (var historyItem in request.History.TakeLast(10)) // Limit history for context window
+        foreach (var historyItem in request.History.TakeLast(10)) 
         {
             messages.Add(new OllamaMessage
             {
@@ -157,7 +154,6 @@ public sealed class OllamaBrainClient : IBrainClient, IDisposable
             });
         }
 
-        // Add current message
         messages.Add(new OllamaMessage { Role = "user", Content = request.Message });
 
         return messages;

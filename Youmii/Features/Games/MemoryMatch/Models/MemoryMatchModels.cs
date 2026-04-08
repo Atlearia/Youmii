@@ -1,8 +1,7 @@
 namespace Youmii.Features.Games.MemoryMatch.Models;
 
-/// <summary>
-/// Represents a card in the Memory Match game.
-/// </summary>
+
+
 public sealed class MemoryCard
 {
     public int Id { get; init; }
@@ -13,20 +12,19 @@ public sealed class MemoryCard
     public bool IsMatched { get; set; }
 }
 
-/// <summary>
-/// Available card symbols for the game.
-/// </summary>
+
+
 public static class CardSymbols
 {
     public static readonly (string Symbol, string Color)[] Pairs =
     [
-        ("??", "#FFFFC107"), // Star
-        ("??", "#FFE91E63"), // Heart
-        ("??", "#FF9C27B0"), // Moon
-        ("??", "#FFFF5722"), // Fire
-        ("??", "#FF00BCD4"), // Diamond
-        ("??", "#FF4CAF50"), // Clover
-        ("?", "#FFFF9800"), // Lightning
-        ("??", "#FF2196F3"), // Music
+        ("??", "#FFFFC107"), 
+        ("??", "#FFE91E63"), 
+        ("??", "#FF9C27B0"), 
+        ("??", "#FFFF5722"), 
+        ("??", "#FF00BCD4"), 
+        ("??", "#FF4CAF50"), 
+        ("?", "#FFFF9800"), 
+        ("??", "#FF2196F3"), 
     ];
 }

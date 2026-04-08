@@ -2,10 +2,8 @@ using Youmii.Infrastructure.Brain;
 
 namespace Youmii.Infrastructure.Services;
 
-/// <summary>
-/// Service for checking Ollama availability and listing models.
-/// Used by the UI to show Ollama status.
-/// </summary>
+
+
 public sealed class OllamaStatusService
 {
     private readonly string _baseUrl;
@@ -15,9 +13,8 @@ public sealed class OllamaStatusService
         _baseUrl = baseUrl;
     }
 
-    /// <summary>
-    /// Checks if Ollama is running and accessible.
-    /// </summary>
+    
+    
     public async Task<OllamaStatus> CheckStatusAsync()
     {
         using var client = new OllamaBrainClient(_baseUrl);
@@ -44,9 +41,8 @@ public sealed class OllamaStatusService
     }
 }
 
-/// <summary>
-/// Represents the status of the Ollama service.
-/// </summary>
+
+
 public sealed class OllamaStatus
 {
     public bool IsRunning { get; init; }

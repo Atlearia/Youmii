@@ -2,9 +2,8 @@ using System.Windows.Input;
 
 namespace Youmii.Core.Mvvm;
 
-/// <summary>
-/// Simple relay command implementation for parameterless actions.
-/// </summary>
+
+
 public sealed class RelayCommand : ICommand
 {
     private readonly Action _execute;
@@ -25,9 +24,8 @@ public sealed class RelayCommand : ICommand
     public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
 }
 
-/// <summary>
-/// Relay command with parameter support.
-/// </summary>
+
+
 public sealed class RelayCommand<T> : ICommand
 {
     private readonly Action<T?> _execute;

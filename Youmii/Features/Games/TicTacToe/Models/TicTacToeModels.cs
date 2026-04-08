@@ -1,8 +1,7 @@
 namespace Youmii.Features.Games.TicTacToe.Models;
 
-/// <summary>
-/// Represents a player in Tic Tac Toe.
-/// </summary>
+
+
 public enum TicTacToePlayer
 {
     None,
@@ -10,9 +9,8 @@ public enum TicTacToePlayer
     O
 }
 
-/// <summary>
-/// Represents the game state.
-/// </summary>
+
+
 public enum TicTacToeGameState
 {
     Playing,
@@ -21,9 +19,8 @@ public enum TicTacToeGameState
     Draw
 }
 
-/// <summary>
-/// Represents a cell on the Tic Tac Toe board.
-/// </summary>
+
+
 public sealed class TicTacToeCell
 {
     public int Row { get; init; }

@@ -6,9 +6,8 @@ using System.Windows.Shapes;
 
 namespace Youmii.Features.ScreenBounds.Views;
 
-/// <summary>
-/// Full-screen overlay for selecting custom screen bounds.
-/// </summary>
+
+
 public partial class ScreenBoundsOverlay : Window
 {
     private Point _startPoint;
@@ -16,30 +15,25 @@ public partial class ScreenBoundsOverlay : Window
     private Rect _selectedBounds;
     private double _dpiScale = 1.0;
 
-    /// <summary>
-    /// Gets the selected bounds in device pixels (matching actual screen coordinates).
-    /// </summary>
+    
+    
     public Rect SelectedBounds => _selectedBounds;
 
-    /// <summary>
-    /// Gets whether the user confirmed a selection.
-    /// </summary>
+    
+    
     public bool IsConfirmed { get; private set; }
 
     public ScreenBoundsOverlay()
     {
         InitializeComponent();
-        
-        // Get actual screen size in pixels
+
         int screenWidthPixels = GetSystemMetrics(SM_CXSCREEN);
         int screenHeightPixels = GetSystemMetrics(SM_CYSCREEN);
-        
-        // Calculate DPI scale by comparing actual pixels to WPF logical units
+
         double wpfWidth = SystemParameters.PrimaryScreenWidth;
         _dpiScale = screenWidthPixels / wpfWidth;
+
         
-        // Set window to cover entire screen in WPF logical units
-        // WPF will scale this to actual pixels
         Width = wpfWidth;
         Height = SystemParameters.PrimaryScreenHeight;
         Left = 0;
@@ -85,7 +79,6 @@ public partial class ScreenBoundsOverlay : Window
         SelectionBorder.Width = width;
         SelectionBorder.Height = height;
 
-        // Show size in actual pixels (scaled up)
         var pixelWidth = width * _dpiScale;
         var pixelHeight = height * _dpiScale;
         SizeText.Text = $"{pixelWidth:F0} x {pixelHeight:F0}";
@@ -104,22 +97,19 @@ public partial class ScreenBoundsOverlay : Window
 
         var currentPoint = e.GetPosition(this);
 
-        // Get bounds in WPF logical units
         var left = Math.Min(_startPoint.X, currentPoint.X);
         var top = Math.Min(_startPoint.Y, currentPoint.Y);
         var width = Math.Abs(currentPoint.X - _startPoint.X);
         var height = Math.Abs(currentPoint.Y - _startPoint.Y);
 
-        // Convert to actual pixels for storage
         var pixelLeft = left * _dpiScale;
         var pixelTop = top * _dpiScale;
         var pixelWidth = width * _dpiScale;
         var pixelHeight = height * _dpiScale;
 
-        // Require minimum size (200x200 in pixels)
         if (pixelWidth >= 200 && pixelHeight >= 200)
         {
-            // Store in PIXEL coordinates
+            
             _selectedBounds = new Rect(pixelLeft, pixelTop, pixelWidth, pixelHeight);
             IsConfirmed = true;
             DialogResult = true;
