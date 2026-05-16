@@ -39,12 +39,12 @@ public sealed class RadialMenuService : IRadialMenuService
     {
         var items = new List<RadialMenuItem>
         {
-            new() { Id = "chat", Icon = "??", Label = "Chat" },
-            new() { Id = "settings", Icon = "??", Label = "Settings" },
-            new() { Id = "bounds", Icon = "??", Label = "Bounds" },
-            new() { Id = "music", Icon = "??", Label = "Music" },
-            new() { Id = "games", Icon = "??", Label = "Games" },
-            new() { Id = "sleep", Icon = "??", Label = "Sleep" },
+            new() { Id = "chat", Icon = "\U0001F4AC", Label = "Chat" },
+            new() { Id = "settings", Icon = "\u2699\uFE0F", Label = "Settings" },
+            new() { Id = "bounds", Icon = "\U0001F4D0", Label = "Bounds" },
+            new() { Id = "music", Icon = "\U0001F3B5", Label = "Music" },
+            new() { Id = "games", Icon = "\U0001F3AE", Label = "Games" },
+            new() { Id = "sleep", Icon = "\U0001F4A4", Label = "Sleep" },
         };
 
         var angleStep = 360.0 / items.Count;

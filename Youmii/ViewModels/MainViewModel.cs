@@ -226,7 +226,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     
     public void ShowOuchMessage()
     {
-        ShowBubble("Ouch! ??");
+        ShowBubble("Ouch! \U0001F4A5");
     }
 
     
@@ -256,7 +256,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         
         await _settingsCoordinator.SettingsService.SaveAsync();
         
-        ShowBubble("Screen bounds saved! ??");
+        ShowBubble("Screen bounds saved! \U0001F389");
     }
 
     #endregion
@@ -312,11 +312,11 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             {
                 
                 var aiDescription = GetAiBackendDescription(settings.BrainClientType, settings.OllamaModel);
-                ShowBubble($"Now using: {aiDescription}! ?? Restart app to apply changes~");
+                ShowBubble($"Now using: {aiDescription}! \u2728 Restart app to apply changes~");
             }
             else
             {
-                ShowBubble("Settings saved! ?");
+                ShowBubble("Settings saved! \u2713");
             }
         }
         else
@@ -432,7 +432,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
             System.Windows.Threading.DispatcherPriority.Background,
             new Action(() =>
             {
-                ShowBubble("Drag to select your play area! ??");
+                ShowBubble("Drag to select your play area! \u2728");
                 SetBoundsRequested?.Invoke(this, EventArgs.Empty);
             }));
     }

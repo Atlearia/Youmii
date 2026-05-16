@@ -18,14 +18,7 @@ public partial class GamesWindow : Window
     public void SetViewModel(GamesViewModel viewModel)
     {
         DataContext = viewModel;
-        viewModel.RequestClose += OnRequestClose;
         viewModel.GameLaunched += OnGameLaunched;
-    }
-
-    private void OnRequestClose(object? sender, EventArgs e)
-    {
-        DialogResult = false;
-        Close();
     }
 
     private void OnGameLaunched(object? sender, string gameId)
@@ -52,7 +45,6 @@ public partial class GamesWindow : Window
     {
         if (DataContext is GamesViewModel viewModel)
         {
-            viewModel.RequestClose -= OnRequestClose;
             viewModel.GameLaunched -= OnGameLaunched;
         }
         base.OnClosed(e);

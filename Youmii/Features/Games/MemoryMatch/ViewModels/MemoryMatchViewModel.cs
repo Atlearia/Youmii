@@ -113,12 +113,10 @@ public sealed class MemoryMatchViewModel : ViewModelBase
 
     public bool IsGameComplete => Matches == 8;
 
-    public string StatusText => IsGameComplete ? "?? Complete!" : $"{Matches}/8 Pairs";
+    public string StatusText => IsGameComplete ? "\u2728 Complete!" : $"{Matches}/8 Pairs";
 
     public ICommand CardClickedCommand { get; }
     public ICommand NewGameCommand { get; }
-
-    public event EventHandler? RequestClose;
 
     private void InitializeBoard()
     {

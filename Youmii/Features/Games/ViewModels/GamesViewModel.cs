@@ -69,12 +69,6 @@ public sealed class GamesViewModel : ViewModelBase
 
     #region Events
 
-    
-    
-    public event EventHandler? RequestClose;
-
-    
-    
     public event EventHandler<string>? GameLaunched;
 
     #endregion

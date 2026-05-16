@@ -10,10 +10,10 @@ public sealed class SmartBrainClient : IBrainClient, IDisposable
     private readonly OllamaBrainClient _ollamaClient;
     private readonly StubBrainClient _stubClient;
     private readonly string _ollamaModel;
-    
+    private readonly SemaphoreSlim _initGate = new(1, 1);
+
     private bool _useOllama;
     private bool _initialized;
-    private readonly object _initLock = new();
 
     public string ClientName => _initialized 
         ? (_useOllama ? $"Ollama ({_ollamaModel})" : "Stub (Offline)") 
@@ -32,13 +32,18 @@ public sealed class SmartBrainClient : IBrainClient, IDisposable
     {
         if (_initialized) return;
 
-        lock (_initLock)
+        await _initGate.WaitAsync().ConfigureAwait(false);
+        try
         {
             if (_initialized) return;
-        }
 
-        _useOllama = await _ollamaClient.IsAvailableAsync();
-        _initialized = true;
+            _useOllama = await _ollamaClient.IsAvailableAsync().ConfigureAwait(false);
+            _initialized = true;
+        }
+        finally
+        {
+            _initGate.Release();
+        }
     }
 
     
@@ -80,12 +85,21 @@ public sealed class SmartBrainClient : IBrainClient, IDisposable
     
     public async Task RefreshAvailabilityAsync()
     {
-        _useOllama = await _ollamaClient.IsAvailableAsync();
-        _initialized = true;
+        await _initGate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            _useOllama = await _ollamaClient.IsAvailableAsync().ConfigureAwait(false);
+            _initialized = true;
+        }
+        finally
+        {
+            _initGate.Release();
+        }
     }
 
     public void Dispose()
     {
+        _initGate.Dispose();
         _ollamaClient.Dispose();
     }
 }

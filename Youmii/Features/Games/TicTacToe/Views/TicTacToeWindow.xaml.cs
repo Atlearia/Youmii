@@ -16,7 +16,6 @@ public partial class TicTacToeWindow : Window
     public void SetViewModel(TicTacToeViewModel viewModel)
     {
         DataContext = viewModel;
-        viewModel.RequestClose += (_, _) => Close();
     }
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

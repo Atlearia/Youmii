@@ -109,8 +109,6 @@ public sealed class TicTacToeViewModel : ViewModelBase
     public ICommand NewGameCommand { get; }
     public ICommand ToggleAiCommand { get; }
 
-    public event EventHandler? RequestClose;
-
     private void InitializeBoard()
     {
         Cells.Clear();

@@ -18,12 +18,6 @@ public partial class ChessGameWindow : Window
     public void SetViewModel(ChessGameViewModel viewModel)
     {
         DataContext = viewModel;
-        viewModel.RequestClose += OnRequestClose;
-    }
-
-    private void OnRequestClose(object? sender, EventArgs e)
-    {
-        Close();
     }
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -37,14 +31,5 @@ public partial class ChessGameWindow : Window
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         Close();
-    }
-
-    protected override void OnClosed(EventArgs e)
-    {
-        if (DataContext is ChessGameViewModel viewModel)
-        {
-            viewModel.RequestClose -= OnRequestClose;
-        }
-        base.OnClosed(e);
     }
 }

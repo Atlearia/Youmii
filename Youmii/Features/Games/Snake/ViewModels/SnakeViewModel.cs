@@ -89,7 +89,6 @@ public sealed class SnakeViewModel : ViewModelBase
     public ICommand MoveRightCommand { get; }
 
     public event EventHandler? BoardChanged;
-    public event EventHandler? RequestClose;
 
     public IEnumerable<Position> GetSnakePositions() => _snake;
     public Position GetFoodPosition() => _food;

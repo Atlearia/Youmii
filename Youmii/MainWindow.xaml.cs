@@ -90,11 +90,6 @@ namespace Youmii
                 _ = vm.SaveScreenBoundsAsync(left, top, right, bottom);
 
                 _inertiaBehavior?.SetCustomBounds(true, left, top, right, bottom);
-
-                if (DataContext is MainViewModel vm2)
-                {
-                    
-                }
             }
             
         }

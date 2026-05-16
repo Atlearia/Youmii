@@ -125,12 +125,6 @@ public sealed class ChessGameViewModel : ViewModelBase
 
     #endregion
 
-    #region Events
-
-    public event EventHandler? RequestClose;
-
-    #endregion
-
     #region Private Methods
 
     private void InitializeBoard()

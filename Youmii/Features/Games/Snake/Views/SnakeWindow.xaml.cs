@@ -29,7 +29,6 @@ public partial class SnakeWindow : Window
     {
         _viewModel = viewModel;
         DataContext = viewModel;
-        viewModel.RequestClose += (_, _) => Close();
         viewModel.BoardChanged += OnBoardChanged;
 
         DrawBoard();

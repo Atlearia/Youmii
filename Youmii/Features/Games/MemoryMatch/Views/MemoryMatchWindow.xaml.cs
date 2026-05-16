@@ -16,7 +16,6 @@ public partial class MemoryMatchWindow : Window
     public void SetViewModel(MemoryMatchViewModel viewModel)
     {
         DataContext = viewModel;
-        viewModel.RequestClose += (_, _) => Close();
     }
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

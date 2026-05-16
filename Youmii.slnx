@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="Youmii/Youmii.csproj" />
+  <Project Path="Youmii.Core/Youmii.Core.csproj" />
+  <Project Path="Youmii.Infrastructure/Youmii.Infrastructure.csproj" />
+  <Project Path="Youmii.BrainServer/Youmii.BrainServer.csproj" />
 </Solution>
